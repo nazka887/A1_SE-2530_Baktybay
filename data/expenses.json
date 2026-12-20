@@ -52,5 +52,14 @@
     "date": "2027-01-12",
     "createdAt": "2027-01-12T09:25:00.000Z",
     "updatedAt": "2027-01-12T09:25:00.000Z"
+  },
+  {
+    "id": "1a2ff4c8-83a7-4f34-acbb-ee127e8cd26a",
+    "description": "Coffee",
+    "amount": 1200,
+    "category": "Food",
+    "date": "2027-01-15",
+    "createdAt": "2026-12-20T14:52:05.354Z",
+    "updatedAt": "2026-12-20T14:52:05.354Z"
   }
 ]

@@ -62,6 +62,26 @@ async function getExpense(req, res, { params }) {
   sendJson(res, 200, { data: record });
 }
 
+async function createExpense(req, res) {
+  const body = parseJsonObject(await readBody(req));
+  const { errors, data } = validateExpense(body);
+  if (errors.length > 0) {
+    throw validationFailed(errors);
+  }
+
+  const now = new Date().toISOString();
+  const expense = { id: crypto.randomUUID(), ...data, createdAt: now, updatedAt: now };
+
+  await storage.withLock(async () => {
+    const records = await storage.readAll();
+    records.push(expense);
+    await storage.writeAll(records);
+  });
+
+  sendJson(res, 201, { data: expense }, { Location: `${BASE_PATH}/${expense.id}` });
+}
+
 module.exports = { getInfo,
   listExpenses,
-  getExpense };
+  getExpense,
+  createExpense };
