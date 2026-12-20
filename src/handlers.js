@@ -116,9 +116,24 @@ function updateExpense({ partial }) {
   };
 }
 
+async function deleteExpense(req, res, { params }) {
+  await storage.withLock(async () => {
+    const records = await storage.readAll();
+    const index = findIndex(records, params.id);
+    if (index === -1) {
+      throw notFound();
+    }
+    records.splice(index, 1);
+    await storage.writeAll(records);
+  });
+  sendNoContent(res);
+}
+
 module.exports = { getInfo,
   listExpenses,
   getExpense,
   createExpense,
   replaceExpense: updateExpense({ partial: false }),
-  patchExpense: updateExpense({ partial: true }) };
+  patchExpense: updateExpense({ partial: true }),
+  deleteExpense,
+};

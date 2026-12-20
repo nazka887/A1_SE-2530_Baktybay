@@ -6,7 +6,8 @@ const routes = [
   { method: 'POST', path: '/api/expenses', handler: handlers.createExpense },
   { method: 'GET', path: '/api/expenses/:id', handler: handlers.getExpense },
   { method: 'PUT', path: '/api/expenses/:id', handler: handlers.replaceExpense },
-  { method: 'PATCH', path: '/api/expenses/:id', handler: handlers.patchExpense }
+  { method: 'PATCH', path: '/api/expenses/:id', handler: handlers.patchExpense },
+  { method: 'DELETE', path: '/api/expenses/:id', handler: handlers.deleteExpense },
 ];
 
 function normalizePath(pathname) {

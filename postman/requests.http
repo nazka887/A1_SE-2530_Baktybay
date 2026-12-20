@@ -60,3 +60,15 @@ PATCH {{baseUrl}}/api/expenses/nope
 Content-Type: application/json
 
 {bad
+
+### Delete (204)
+DELETE {{baseUrl}}/api/expenses/{{create.response.body.$.data.id}}
+
+### Delete again (404)
+DELETE {{baseUrl}}/api/expenses/{{create.response.body.$.data.id}}
+
+### Unsupported method on a known path (405)
+PUT {{baseUrl}}/api/expenses
+Content-Type: application/json
+
+{}
