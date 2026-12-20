@@ -1,0 +1,16 @@
+{
+  "name": "assignment1-baktybay",
+  "version": "1.0.0",
+  "description": "Assignment 1: Expenses JSON API in pure Node.js (no frameworks)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Nazar Baktybay",
+  "license": "ISC",
+  "dependencies": {}
+}
