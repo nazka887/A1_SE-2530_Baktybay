@@ -1,7 +1,9 @@
 const handlers = require('./handlers');
 
 const routes = [
-  { method: 'GET', path: '/', handler: handlers.getInfo }
+  { method: 'GET', path: '/', handler: handlers.getInfo },
+  { method: 'GET', path: '/api/expenses', handler: handlers.listExpenses },
+  { method: 'POST', path: '/api/expenses', handler: handlers.createExpense }
 ];
 
 function normalizePath(pathname) {

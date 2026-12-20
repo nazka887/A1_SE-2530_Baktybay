@@ -8,3 +8,12 @@ GET {{baseUrl}}/nope
 
 ### Wrong method (405)
 POST {{baseUrl}}/
+
+### List all (200)
+GET {{baseUrl}}/api/expenses
+
+### Filter by category (200)
+GET {{baseUrl}}/api/expenses?category=FOOD
+
+### Get one that doesn't exist (404)
+GET {{baseUrl}}/api/expenses/abc

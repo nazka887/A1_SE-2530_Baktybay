@@ -43,4 +43,25 @@ function getInfo(req, res) {
   });
 }
 
-module.exports = { getInfo };
+async function listExpenses(req, res, { query }) {
+  let records = await storage.readAll();
+  const category = query.get('category');
+  if (category !== null) {
+    const wanted = category.toLowerCase();
+    records = records.filter((record) => record.category.toLowerCase() === wanted);
+  }
+  sendJson(res, 200, { count: records.length, data: records });
+}
+
+async function getExpense(req, res, { params }) {
+  const records = await storage.readAll();
+  const record = records[findIndex(records, params.id)];
+  if (!record) {
+    throw notFound();
+  }
+  sendJson(res, 200, { data: record });
+}
+
+module.exports = { getInfo,
+  listExpenses,
+  getExpense };
