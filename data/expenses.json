@@ -1,0 +1,56 @@
+[
+  {
+    "id": "68b2e84b-a761-47b2-b6eb-0be58de5277c",
+    "description": "Weekly groceries",
+    "amount": 18500,
+    "category": "Food",
+    "date": "2027-01-04",
+    "createdAt": "2027-01-12T09:00:00.000Z",
+    "updatedAt": "2027-01-12T09:00:00.000Z"
+  },
+  {
+    "id": "9add71d5-8017-43c1-b9bd-b54f6088c5c4",
+    "description": "Monthly bus pass",
+    "amount": 6000,
+    "category": "Transport",
+    "date": "2027-01-05",
+    "createdAt": "2027-01-12T09:05:00.000Z",
+    "updatedAt": "2027-01-12T09:05:00.000Z"
+  },
+  {
+    "id": "c4445b24-d15c-499e-ab72-e840974af92b",
+    "description": "Textbook: Web Technologies",
+    "amount": 12900,
+    "category": "Education",
+    "date": "2027-01-07",
+    "createdAt": "2027-01-12T09:10:00.000Z",
+    "updatedAt": "2027-01-12T09:10:00.000Z"
+  },
+  {
+    "id": "7b1047cc-f0ce-4448-8e01-5d7c634db537",
+    "description": "Cinema tickets",
+    "amount": 5400,
+    "category": "Entertainment",
+    "date": "2027-01-09",
+    "createdAt": "2027-01-12T09:15:00.000Z",
+    "updatedAt": "2027-01-12T09:15:00.000Z"
+  },
+  {
+    "id": "da8a354d-fd86-4c98-a425-331d947c7a48",
+    "description": "Dorm internet",
+    "amount": 4500,
+    "category": "Utilities",
+    "date": "2027-01-10",
+    "createdAt": "2027-01-12T09:20:00.000Z",
+    "updatedAt": "2027-01-12T09:20:00.000Z"
+  },
+  {
+    "id": "7d471f27-4e78-4659-8751-1bf8c5da81d3",
+    "description": "Lunch at campus cafe",
+    "amount": 2300,
+    "category": "Food",
+    "date": "2027-01-12",
+    "createdAt": "2027-01-12T09:25:00.000Z",
+    "updatedAt": "2027-01-12T09:25:00.000Z"
+  }
+]
