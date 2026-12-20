@@ -61,5 +61,14 @@
     "date": "2027-01-15",
     "createdAt": "2026-12-20T14:52:05.354Z",
     "updatedAt": "2026-12-20T14:52:05.354Z"
+  },
+  {
+    "id": "f08e928b-3713-40f3-97eb-1dced1fbc7b5",
+    "description": "Tea",
+    "amount": 950,
+    "category": "Food",
+    "date": "2027-01-16",
+    "createdAt": "2026-12-20T14:59:04.221Z",
+    "updatedAt": "2026-12-20T15:01:34.292Z"
   }
 ]

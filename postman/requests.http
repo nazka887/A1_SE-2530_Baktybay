@@ -36,3 +36,27 @@ POST {{baseUrl}}/api/expenses
 Content-Type: application/json
 
 {bad json
+
+### PUT with missing fields (400)
+PUT {{baseUrl}}/api/expenses/{{create.response.body.$.data.id}}
+Content-Type: application/json
+
+{"description":"Tea","amount":900}
+
+### PUT (200)
+PUT {{baseUrl}}/api/expenses/{{create.response.body.$.data.id}}
+Content-Type: application/json
+
+{"description":"Tea","amount":900,"category":"Food","date":"2027-01-16"}
+
+### PATCH (200)
+PATCH {{baseUrl}}/api/expenses/{{create.response.body.$.data.id}}
+Content-Type: application/json
+
+{"amount":950}
+
+### PATCH unknown id (404)
+PATCH {{baseUrl}}/api/expenses/nope
+Content-Type: application/json
+
+{bad

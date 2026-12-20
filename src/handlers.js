@@ -81,7 +81,44 @@ async function createExpense(req, res) {
   sendJson(res, 201, { data: expense }, { Location: `${BASE_PATH}/${expense.id}` });
 }
 
+function updateExpense({ partial }) {
+  return async (req, res, { params }) => {
+    const raw = await readBody(req);
+
+    const updated = await storage.withLock(async () => {
+      const records = await storage.readAll();
+      const index = findIndex(records, params.id);
+      if (index === -1) {
+        throw notFound();
+      }
+
+      const body = parseJsonObject(raw);
+      const { errors, data } = validateExpense(body, { partial });
+      if (errors.length > 0) {
+        throw validationFailed(errors);
+      }
+
+      const current = records[index];
+      const record = partial
+        ? { ...current, ...data, updatedAt: new Date().toISOString() }
+        : {
+            id: current.id,
+            ...data,
+            createdAt: current.createdAt,
+            updatedAt: new Date().toISOString(),
+          };
+      records[index] = record;
+      await storage.writeAll(records);
+      return record;
+    });
+
+    sendJson(res, 200, { data: updated });
+  };
+}
+
 module.exports = { getInfo,
   listExpenses,
   getExpense,
-  createExpense };
+  createExpense,
+  replaceExpense: updateExpense({ partial: false }),
+  patchExpense: updateExpense({ partial: true }) };
