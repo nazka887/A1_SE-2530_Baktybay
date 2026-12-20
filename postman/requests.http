@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:3000
+
+### Info (200)
+GET {{baseUrl}}/
+
+### Unknown path (404)
+GET {{baseUrl}}/nope
+
+### Wrong method (405)
+POST {{baseUrl}}/
